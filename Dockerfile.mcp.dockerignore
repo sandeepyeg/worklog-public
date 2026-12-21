@@ -1,0 +1,9 @@
+**
+!package.json
+!pnpm-lock.yaml
+!tsconfig.json
+!drizzle.config.ts
+!src/
+!src/**
+!scripts/
+!scripts/**

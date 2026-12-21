@@ -1,0 +1,2 @@
+ALTER TABLE "job_runs" ADD COLUMN "lease_token" uuid DEFAULT gen_random_uuid() NOT NULL;--> statement-breakpoint
+ALTER TABLE "job_runs" ADD COLUMN "completed_at" timestamp with time zone DEFAULT now();

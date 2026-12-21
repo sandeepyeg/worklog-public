@@ -1,0 +1,12 @@
+# Lockfiles and generated files
+pnpm-lock.yaml
+src/db/migrations/
+next-env.d.ts
+.next/
+
+# shadcn components: keep upstream formatting so updates diff cleanly
+src/components/ui/
+
+# Docs are formatted by hand
+*.md
+.claude/
