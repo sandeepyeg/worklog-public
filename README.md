@@ -1,34 +1,72 @@
 # Worklog
 
-Private, self-hosted daily work log. Send quick notes to a Telegram bot; AI writes your daily log, standups, and weekly/monthly summaries. Web app for reading, searching, and editing.
+Worklog is a self-hosted, single-user journal for tracking what you did at work and what comes next. Capture a note in seconds, then find it when you need a standup update, a weekly summary, or examples for a performance review.
 
-See **[plan.md](./plan.md)** for the full plan and milestones.
+[Self-host with Docker Compose](#self-host-with-docker-compose) · [Connect an MCP client](#ai-tool-capture-mcp) · [MIT license](./LICENSE)
 
-## First-time setup (macOS)
+- **Capture** notes, meetings, wins, and to-dos from the web app, Telegram, or an MCP client such as Codex.
+- **Organize** entries with project tags and due dates, search your history, and export it as Markdown.
+- **Draft** daily logs, standups, and reports with optional Gemini integration. AI drafts are editable and your original notes are preserved.
 
-Needs **Node 22** (`.nvmrc` is included; run `nvm use`, or `nvm alias default 22`). Next.js 16 won't run on Node 18.
+## Self-host with Docker Compose
+
+The included Compose file runs the web app, background worker, and PostgreSQL 16. You need Docker with Compose and a Google OAuth web client for sign-in. Telegram and Gemini are optional.
+
+### 1. Get Worklog and configure PostgreSQL
 
 ```bash
-# 1. Install everything, scaffold the app, and make the first commit
-GIT_NAME="Your Name" GIT_EMAIL="you@personal.com" bash scripts/setup.sh
-
-# 2. Create the database + app user in your existing Postgres container
-docker exec -i <postgres-container> psql -U postgres \
-  -v app_password='a-strong-password' < scripts/db-init.sql
-
-# 3. Fill in .env (created from .env.example)
-
-# 4. Run
-pnpm dev        # web app on http://localhost:3000
-pnpm worker     # Telegram bot + scheduler
+git clone https://github.com/sandeepyeg/worklog-public.git worklog
+cd worklog
+cp .env.example .env
 ```
+
+Create `.env.database` with these values and replace the example password with a strong, URL-safe password.
+
+```dotenv
+POSTGRES_DB=worklog
+POSTGRES_USER=worklog_app
+POSTGRES_PASSWORD=replace-with-a-strong-password
+```
+
+### 2. Configure the app
+
+Edit `.env` using the following settings. Keep both environment files private.
+
+| Setting | Value |
+| --- | --- |
+| `NODE_ENV` | `production` |
+| `DATABASE_URL` | `postgres://worklog_app:replace-with-a-strong-password@db:5432/worklog`, using the password from `.env.database` |
+| `AUTH_URL` | `http://localhost:8085` for access on the Docker host, or your public HTTPS origin for remote access |
+| `AUTH_SECRET` | Generate a value with `openssl rand -base64 32` |
+| `AUTH_TRUST_HOST` | Keep the example value of `true` |
+| `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, `ALLOWED_EMAILS` | Your [Google sign-in settings](#google-sign-in) |
+| `APP_TIMEZONE` | Your IANA time zone, such as `America/New_York` |
+
+For remote access, point an HTTPS reverse proxy or tunnel on the Docker host at `127.0.0.1:8085`. Use the HTTPS origin for both `AUTH_URL` and Google OAuth. Add [Telegram](#telegram-bot) or [Gemini](#ai-gemini) credentials to `.env` if you want those features.
+
+### 3. Start Worklog
+
+```bash
+docker compose up -d --wait db
+docker compose build web worker
+docker compose run --rm --no-deps worker pnpm db:migrate
+docker compose up -d web worker
+```
+
+Open the URL you set in `AUTH_URL`, sign in with your allowed Google account, and add your first note in **Today**. To check startup, run `docker compose logs -f web worker`.
+
+## Run locally from source
+
+Use Node 22 and pnpm 10. Install dependencies with `pnpm install --frozen-lockfile`, copy `.env.example` to `.env`, and configure Google sign-in for `http://localhost:3000`. Point `DATABASE_URL` at a reachable PostgreSQL database. See [scripts/db-init.sql](./scripts/db-init.sql) for an example of creating the database and role.
+
+Run `pnpm db:migrate`, then `pnpm dev`. Run `pnpm worker` in a second terminal to enable scheduled jobs and the optional Telegram bot.
 
 ## Google sign-in
 
 1. In [Google Cloud Console](https://console.cloud.google.com/), set up the **OAuth consent screen** (External, Testing mode) and add your Google account as a test user.
 2. **Credentials → Create credentials → OAuth client ID → Web application**:
-   - Authorized JavaScript origin: `http://localhost:3000` (plus your public URL later)
-   - Authorized redirect URI: `http://localhost:3000/api/auth/callback/google` (plus `https://<your-domain>/api/auth/callback/google` later)
+   - Set the authorized JavaScript origin to your `AUTH_URL`, such as `http://localhost:8085` for Docker on your machine.
+   - Add `/api/auth/callback/google` to that origin for the authorized redirect URI, such as `http://localhost:8085/api/auth/callback/google`.
 3. In `.env`, set `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, `ALLOWED_EMAILS`, and `AUTH_SECRET` (`openssl rand -base64 32`).
 
 Only accounts listed in `ALLOWED_EMAILS` can sign in. Removing an email locks it out on its next request.
@@ -37,7 +75,7 @@ Only accounts listed in `ALLOWED_EMAILS` can sign in. Removing an email locks it
 
 1. In Telegram, message [@BotFather](https://t.me/BotFather), send `/newbot`, and copy the token into `TELEGRAM_BOT_TOKEN`.
 2. Get your numeric user ID from [@userinfobot](https://t.me/userinfobot) and put it in `TELEGRAM_ALLOWED_USER_ID`. The bot ignores everyone else.
-3. Run `pnpm worker`, open your bot, and send `/start`.
+3. Start the worker, then open your bot and send `/start`. If the Docker worker is already running, reload its environment with `docker compose up -d --force-recreate worker`.
 
 Using it:
 
@@ -241,3 +279,7 @@ The export tool returns the existing browser-authenticated Markdown ZIP download
 Examples: “Save this as an achievement under #worklog”, “Add a to-do to prepare the release checklist by Friday”, “Show today's entries”, “Change that note to say we shipped on Tuesday”, and “Mark the release checklist done”, “When did I last log work?”, “Show all my monthly reports”, and “Move the evening reminder to 6 pm”. Entry IDs and to-do IDs are different; the tools tell the AI which to use. Read and write operations use the existing single-user database permissions through your local process or trusted SSH account.
 
 Reports shows ten reports per page, with Previous/Next controls and type/period filters applied before pagination. Page and filter state live in the URL, so refresh and browser navigation preserve them. Older reports remain accessible beyond the previous 90-report cap, and a newly generated report opens even if its period is on a different page.
+
+## License
+
+Worklog is released under the [MIT license](./LICENSE). See [plan.md](./plan.md) for project milestones.
