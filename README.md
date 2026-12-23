@@ -1,5 +1,7 @@
 # Worklog
 
+[![CI](https://github.com/sandeepyeg/worklog-public/actions/workflows/ci.yml/badge.svg)](https://github.com/sandeepyeg/worklog-public/actions/workflows/ci.yml)
+
 Worklog is a self-hosted, single-user journal for tracking what you did at work and what comes next. Capture a note in seconds, then find it when you need a standup update, a weekly summary, or examples for a performance review.
 
 [Self-host with Docker Compose](#self-host-with-docker-compose) · [Connect an MCP client](#ai-tool-capture-mcp) · [MIT license](./LICENSE)
