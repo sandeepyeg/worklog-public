@@ -10,6 +10,7 @@ import { safeCallbackUrl } from "@/lib/redirects";
 import { signInWithGoogle } from "@/server/actions/auth";
 import { getSessionUser } from "@/server/session";
 import { PasswordLoginForm } from "@/components/password-login-form";
+import { WorklogMark } from "@/components/worklog-mark";
 
 export const metadata: Metadata = { title: "Sign in" };
 
@@ -67,12 +68,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
     <main className="flex min-h-svh items-center justify-center p-4">
       <Card className="w-full max-w-sm">
         <CardHeader className="items-center text-center">
-          <span
-            aria-hidden
-            className="bg-primary text-primary-foreground mx-auto mb-2 flex size-10 items-center justify-center rounded-xl text-lg font-semibold"
-          >
-            W
-          </span>
+          <WorklogMark className="mx-auto mb-2 size-12" />
           <CardTitle className="text-xl">Sign in to Worklog</CardTitle>
           <CardDescription>Your private daily work log.</CardDescription>
         </CardHeader>

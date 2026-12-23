@@ -1,0 +1,237 @@
+{
+  "project": "Worklog",
+  "repository": "sandeepyeg/worklog-public",
+  "sourceRevision": "98e2cd2dac48cbd387815089d49d72704fdc3ec8",
+  "sourceRevisionNote": "Worklog application code matches main 98e2cd2dac48cbd387815089d49d72704fdc3ec8; the showcase branch adds the demo seed, docs, logo asset integration and static showcase only.",
+  "capturedAtUtc": "2026-12-23T20:00:32Z",
+  "captureTool": "Playwright (Chromium) against the local Next.js app on http://127.0.0.1:3110",
+  "seedReferenceDate": "2026-12-23",
+  "timezone": "America/Edmonton",
+  "theme": "light",
+  "database": "worklog_showcase_demo (disposable PostgreSQL 16 container on 127.0.0.1:55433)",
+  "demoAccount": {
+    "username": "owner",
+    "email": "alex@example.invalid",
+    "name": "Alex Morgan — Demo"
+  },
+  "seedScript": "scripts/seed-showcase.ts",
+  "seedGuard": "scripts/showcase-seed-guard.ts",
+  "seedCommand": "WORKLOG_SHOWCASE_SEED=1 WORKLOG_SHOWCASE_PASSWORD=<demo password> DATABASE_URL=postgres://worklog_showcase:<demo password>@127.0.0.1:55433/worklog_showcase_demo pnpm exec tsx --conditions=react-server scripts/seed-showcase.ts",
+  "syntheticDisclaimer": "All people, projects, notes, reports, tasks, connections and AI metadata are fictional. Reports and daily drafts are seeded stored examples, not live model output. No real Gemini, Telegram or OAuth credentials were used and no provider calls were made.",
+  "contentSummary": {
+    "entries": 24,
+    "dates": 8,
+    "projects": [
+      "atlas-docs",
+      "beacon-api",
+      "cedar-portal"
+    ],
+    "dailyLogs": 5,
+    "reports": 6,
+    "actionItems": 5,
+    "mcpConnections": 3,
+    "privacyTerms": 3,
+    "skipDays": 4,
+    "aiRunMetadataRows": 11
+  },
+  "brandMark": "Two-tone W monogram on cream tile (worklog-mark.tsx / showcase/assets/worklog-mark.svg); app sidebar 36px, login 48px.",
+  "screenshots": [
+    {
+      "file": "01-workspace-desktop.png",
+      "title": "Workspace",
+      "caption": "Day workspace with quick capture, a saved daily log draft, saved notes and open tasks.",
+      "route": "/today?date=2026-12-23",
+      "viewport": {
+        "width": 1440,
+        "height": 1120,
+        "deviceScaleFactor": 1
+      },
+      "theme": "light",
+      "optimized": "assets/screenshots/01-workspace-desktop.webp",
+      "optimizedFile": "01-workspace-desktop.webp",
+      "originalSha256": "b7233c5a838810fc925fab7626c2a440494bf489591a9b83d63c2b206486d515",
+      "optimizedSha256": "cdbfe9929db3a2cf7dca60ad751ee0b2a61c50b579509b0b0179b5b77fba563b",
+      "originalBytes": 92603,
+      "optimizedBytes": 50906,
+      "syntheticContent": true,
+      "pixelWidth": 1440,
+      "pixelHeight": 1120
+    },
+    {
+      "file": "02-entry-details.png",
+      "title": "Source-tagged entry detail",
+      "caption": "Saved note detail with MCP source provenance (Codex CLI), a fictional source link and an edited marker.",
+      "route": "/today?date=2026-12-17 (dialog)",
+      "viewport": {
+        "width": 1440,
+        "height": 1120,
+        "deviceScaleFactor": 1
+      },
+      "theme": "light",
+      "optimized": "assets/screenshots/02-entry-details.webp",
+      "optimizedFile": "02-entry-details.webp",
+      "originalSha256": "6d223d7b8cfed416426af8ea1d6e5cf9f035450aa93009eb7db774f03b71fcb8",
+      "optimizedSha256": "2e5d9e3372a756a320eb33f7704e0cd0b8477e9062fdb1d51aa478204055d06c",
+      "originalBytes": 90955,
+      "optimizedBytes": 14456,
+      "syntheticContent": true,
+      "pixelWidth": 1440,
+      "pixelHeight": 1120
+    },
+    {
+      "file": "03-reports-desktop.png",
+      "title": "Reports list",
+      "caption": "Report list with type/period filters and seeded standup, weekly, monthly and review examples.",
+      "route": "/reports",
+      "viewport": {
+        "width": 1440,
+        "height": 1120,
+        "deviceScaleFactor": 1
+      },
+      "theme": "light",
+      "optimized": "assets/screenshots/03-reports-desktop.webp",
+      "optimizedFile": "03-reports-desktop.webp",
+      "originalSha256": "7b8af54f991a3e16e9649a9eb3118320e639b8d65fcae4ed40c30bffeacf8dab",
+      "optimizedSha256": "7346caf8cb7b6e323a015603c25c00cdd4e2576c14d1b71d07435fef8fe1bd08",
+      "originalBytes": 158658,
+      "optimizedBytes": 99892,
+      "syntheticContent": true,
+      "pixelWidth": 1440,
+      "pixelHeight": 1120
+    },
+    {
+      "file": "04-weekly-report.png",
+      "title": "Weekly report",
+      "caption": "Open weekly report dialog for 21–23 Dec 2026 with coherent highlights and project sections. Seeded example draft.",
+      "route": "/reports?type=weekly (dialog)",
+      "viewport": {
+        "width": 1440,
+        "height": 1120,
+        "deviceScaleFactor": 1
+      },
+      "theme": "light",
+      "optimized": "assets/screenshots/04-weekly-report.webp",
+      "optimizedFile": "04-weekly-report.webp",
+      "originalSha256": "f4f1930d0e9631acf59d36e226cc24e04b37db7dafca9f0864bd8010b7e840c8",
+      "optimizedSha256": "a7850336cf58b7c9e7392c8ba8ac5496aecbe23a98849d9e3bbee5073f329d57",
+      "originalBytes": 157456,
+      "optimizedBytes": 54656,
+      "syntheticContent": true,
+      "pixelWidth": 1440,
+      "pixelHeight": 1120
+    },
+    {
+      "file": "05-connections.png",
+      "title": "Connections",
+      "caption": "MCP connections settings with safe sample names/scopes, local demo URL and no raw tokens.",
+      "route": "/settings (Connections tab)",
+      "viewport": {
+        "width": 1440,
+        "height": 1120,
+        "deviceScaleFactor": 1
+      },
+      "theme": "light",
+      "optimized": "assets/screenshots/05-connections.webp",
+      "optimizedFile": "05-connections.webp",
+      "originalSha256": "9531a46539313461d155827135dc067c8829d1ccfca9e77a6e6e81e87ee648c7",
+      "optimizedSha256": "432ce50ca941c4be632d9af7e28a7d10b6fb08255451fc363983620ee9457a35",
+      "originalBytes": 109488,
+      "optimizedBytes": 60772,
+      "syntheticContent": true,
+      "pixelWidth": 1440,
+      "pixelHeight": 1120
+    },
+    {
+      "file": "06-privacy.png",
+      "title": "Privacy settings",
+      "caption": "Privacy words settings with obviously fictional substitutions.",
+      "route": "/settings (Privacy tab)",
+      "viewport": {
+        "width": 1440,
+        "height": 1120,
+        "deviceScaleFactor": 1
+      },
+      "theme": "light",
+      "optimized": "assets/screenshots/06-privacy.webp",
+      "optimizedFile": "06-privacy.webp",
+      "originalSha256": "db6030abd4903297fbfbb9b64d3dc629f917512e65cc60587e28fafbaa60ec3d",
+      "optimizedSha256": "4190b57763171043d275aa774a1cbde5a94fe8678255ec6b2c82f9d585be4e26",
+      "originalBytes": 59109,
+      "optimizedBytes": 26160,
+      "syntheticContent": true,
+      "pixelWidth": 1440,
+      "pixelHeight": 1120
+    },
+    {
+      "file": "07-schedule.png",
+      "title": "Schedule settings",
+      "caption": "Schedule, timezone, standup, weekly/monthly and skip-weekends controls.",
+      "route": "/settings (Schedule tab)",
+      "viewport": {
+        "width": 1440,
+        "height": 1120,
+        "deviceScaleFactor": 1
+      },
+      "theme": "light",
+      "optimized": "assets/screenshots/07-schedule.webp",
+      "optimizedFile": "07-schedule.webp",
+      "originalSha256": "86b0848ae8ed04a235e2ba2bbc3899b62bb291ac1b08dc06c0665b6afdeeae13",
+      "optimizedSha256": "7c026531ccf6b6f7e9a441d94f4bad8dad2eac95d0d5e56b15133e917518b244",
+      "originalBytes": 71636,
+      "optimizedBytes": 30806,
+      "syntheticContent": true,
+      "pixelWidth": 1440,
+      "pixelHeight": 1120
+    },
+    {
+      "file": "08-workspace-mobile.png",
+      "title": "Mobile workspace",
+      "caption": "Full-page mobile day workspace with capture box, saved items and open follow-ups.",
+      "route": "/today?date=2026-12-23",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 2,
+        "isMobile": true,
+        "hasTouch": true,
+        "fullPage": true
+      },
+      "theme": "light",
+      "optimized": "assets/screenshots/08-workspace-mobile.webp",
+      "optimizedFile": "08-workspace-mobile.webp",
+      "originalSha256": "38479cec7ad911a509021be1afee3ca0ec4389a2fe87e930de515adf5479bd03",
+      "optimizedSha256": "17e2c7d89c0c867d63e1b2e655ce4e825f0626fa0fb1cf9e7b1442cb0a248978",
+      "originalBytes": 161391,
+      "optimizedBytes": 95544,
+      "syntheticContent": true,
+      "pixelWidth": 780,
+      "pixelHeight": 2508
+    },
+    {
+      "file": "09-report-mobile.png",
+      "title": "Mobile report dialog",
+      "caption": "Mobile weekly report dialog (scrollable dialog).",
+      "route": "/reports?type=weekly (dialog)",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 2,
+        "isMobile": true,
+        "hasTouch": true
+      },
+      "theme": "light",
+      "optimized": "assets/screenshots/09-report-mobile.webp",
+      "optimizedFile": "09-report-mobile.webp",
+      "originalSha256": "45d7496c70ae0ed5104b2f57a8995cc41c46aa174ea90f5eb484172ce4f10fc4",
+      "optimizedSha256": "5b37f30b44728b047fa01be287a7cd2fccfcb0499457a60959a07b1288e6fae4",
+      "originalBytes": 138251,
+      "optimizedBytes": 107636,
+      "syntheticContent": true,
+      "pixelWidth": 780,
+      "pixelHeight": 1688
+    }
+  ],
+  "contactSheet": "contact-sheet.png",
+  "losslessOriginals": "originals/",
+  "optimizedWebCopies": "optimized/"
+}
