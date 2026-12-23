@@ -34,7 +34,7 @@ Create a fresh disposable PostgreSQL database and role (example using Docker):
 ```bash
 docker run --rm -d --name worklog-showcase-db \
   -e POSTGRES_USER=worklog_showcase \
-  -e POSTGRES_PASSWORD=showcase_demo_local_password \
+  -e POSTGRES_PASSWORD=replace-with-local-demo-password \
   -e POSTGRES_DB=worklog_showcase_demo \
   -p 127.0.0.1:55433:5432 postgres:16
 ```
@@ -56,7 +56,7 @@ AUTH_TRUST_HOST=true
 AUTH_GOOGLE_ID=showcase-placeholder-id
 AUTH_GOOGLE_SECRET=showcase-placeholder-secret
 ALLOWED_EMAILS=alex@example.invalid
-DATABASE_URL=postgres://worklog_showcase:showcase_demo_local_password@127.0.0.1:55433/worklog_showcase_demo
+DATABASE_URL=postgres://worklog_showcase:replace-with-local-demo-password@127.0.0.1:55433/worklog_showcase_demo
 WORKLOG_SHOWCASE_PASSWORD=<demo-only password for username owner>
 WORKLOG_SHOWCASE_SEED=1
 ```
