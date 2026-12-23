@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; font-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Worklog — Keep the work. Skip the paperwork.</title>
+    <meta
+      name="description"
+      content="Worklog is a self-hosted work journal that turns daily notes into standups, summaries and a searchable record. Capture from the browser, Telegram or an MCP client."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="shell header-row">
+        <a class="brand" href="#top" aria-label="Worklog home">
+          <img class="brand-mark" src="assets/worklog-mark.svg" width="36" height="36" alt="" />
+          <span class="brand-name">Worklog</span>
+        </a>
+        <nav class="site-nav" aria-label="Page sections">
+          <a href="#how">How it works</a>
+          <a href="#sample">Sample</a>
+          <a href="#features">Features</a>
+          <a href="#screenshots">Screenshots</a>
+          <a href="#mcp">MCP</a>
+          <a href="#self-host">Self-host</a>
+        </nav>
+        <div class="header-actions">
+          <button
+            class="button button-quiet button-small theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to dark color theme"
+            title="Switch color theme"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+          <a class="button button-outline button-small" href="https://github.com/sandeepyeg/worklog-public">View source</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero shell" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Self-hosted work journal · MIT</p>
+          <h1 id="hero-title">Keep the work.<br /><span class="muted">Skip the paperwork.</span></h1>
+          <p class="lede">
+            A self-hosted work journal that turns daily notes into standups, summaries and a
+            searchable record.
+          </p>
+          <div class="cta-row">
+            <a class="button button-primary" href="#sample">Try the sample</a>
+            <a class="button button-outline" href="https://github.com/sandeepyeg/worklog-public">View source</a>
+          </div>
+          <ul class="hero-facts" aria-label="Highlights">
+            <li>Capture from browser, Telegram or MCP</li>
+            <li>Optional Gemini assistance, editable drafts</li>
+            <li>Runs on your own Docker Compose stack</li>
+          </ul>
+        </div>
+        <figure class="hero-figure">
+          <div class="browser-frame">
+            <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <img
+              src="assets/screenshots/01-workspace-desktop.webp"
+              width="1440"
+              height="1120"
+              alt="Worklog desktop workspace showing a quick capture box, saved notes, a daily log draft and open to-dos."
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+          <figcaption>Real Worklog workspace — capture, notes, daily log and tasks.</figcaption>
+        </figure>
+      </section>
+
+      <section class="section shell" id="how" aria-labelledby="how-title">
+        <div class="section-head">
+          <p class="eyebrow">One note, end to end</p>
+          <h2 id="how-title">Capture → organize → remember</h2>
+          <p class="section-intro">
+            One quick note is enough. Worklog keeps the original wording, indexes it for search,
+            and lets optional AI turn your saved notes into summaries you can edit before sharing.
+          </p>
+        </div>
+        <ol class="step-grid">
+          <li class="step-card">
+            <span class="step-number" aria-hidden="true">1</span>
+            <h3>Capture</h3>
+            <p>Type it on the web, message the Telegram bot, or let an MCP client save it with a source label.</p>
+            <blockquote class="sample-note">
+              “Fixed a duplicate notification in Beacon API; added a retry regression check. Follow
+              up on the release checklist Friday. #beacon-api”
+            </blockquote>
+            <p class="step-meta">Sample input · web note with one project tag</p>
+          </li>
+          <li class="step-card">
+            <span class="step-number" aria-hidden="true">2</span>
+            <h3>Organize</h3>
+            <p>Notes, meetings, wins and to-dos share one timeline. Hashtags become projects; due phrases become follow-up tasks.</p>
+            <div class="organized-card">
+              <div class="organized-top">
+                <span class="chip">Note</span>
+                <span class="organized-time">09:10 · Web</span>
+              </div>
+              <p>Fixed a duplicate notification in Beacon API; added a retry regression check. Follow up on the release checklist Friday.</p>
+              <div class="organized-bottom">
+                <span class="project-tag">#beacon-api</span>
+                <span class="task-hint">Follow-up task: due Fri, Dec 18</span>
+              </div>
+            </div>
+            <p class="step-meta">Still searchable in full-text history</p>
+          </li>
+          <li class="step-card">
+            <span class="step-number" aria-hidden="true">3</span>
+            <h3>Remember</h3>
+            <p>Stored notes feed standups, weekly summaries, monthly wins and review drafts. Original notes are never overwritten.</p>
+            <div class="remember-card">
+              <p class="remember-label">Weekly summary · highlight</p>
+              <p>
+                <strong>Beacon API</strong> — fixed duplicate notifications, added a retry
+                regression check, and added alert thresholds for the retry backlog. The release
+                checklist is in progress.
+              </p>
+            </div>
+            <p class="step-meta">Editable draft — review and share when ready</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section shell" id="sample" aria-labelledby="sample-title">
+        <div class="section-head">
+          <p class="eyebrow">Interactive sample · no live AI</p>
+          <h2 id="sample-title">Try the daily flow</h2>
+          <p class="section-intro">
+            Add a short note, switch views, or reset. Everything stays in this browser tab —
+            no account, server or AI call is needed.
+          </p>
+        </div>
+        <div class="sample-shell">
+          <div class="sample-toolbar">
+            <div class="tablist" role="tablist" aria-label="Sample views">
+              <button id="tab-capture" role="tab" type="button" aria-selected="true" aria-controls="panel-capture" tabindex="0">Capture</button>
+              <button id="tab-day" role="tab" type="button" aria-selected="false" aria-controls="panel-day" tabindex="-1">Day view</button>
+              <button id="tab-report" role="tab" type="button" aria-selected="false" aria-controls="panel-report" tabindex="-1">Weekly report</button>
+              <button id="tab-ask" role="tab" type="button" aria-selected="false" aria-controls="panel-ask" tabindex="-1">Ask example</button>
+            </div>
+            <button id="sample-reset" class="button button-quiet button-small" type="button">Reset sample</button>
+          </div>
+
+          <div class="sample-panels">
+            <section id="panel-capture" role="tabpanel" aria-labelledby="tab-capture" tabindex="0">
+              <div class="sample-capture-grid">
+                <div>
+                  <label class="field-label" for="sample-note">Add a short sample note</label>
+                  <textarea
+                    id="sample-note"
+                    class="textarea"
+                    rows="4"
+                    maxlength="280"
+                    placeholder="e.g. todo: Update the release checklist by Friday #beacon-api"
+                    aria-describedby="sample-note-hint sample-note-count"
+                  ></textarea>
+                  <p class="field-hint" id="sample-note-hint">
+                    Prefix with <code>mtg:</code>, <code>todo:</code> or <code>win:</code>, and add a
+                    <code>#project</code> tag. Kept in this tab only; clearing the page resets it.
+                  </p>
+                  <div class="sample-capture-actions">
+                    <button id="sample-add" class="button button-primary button-small" type="button">Add to sample day</button>
+                    <span id="sample-note-count" class="field-hint" aria-live="polite">0 / 280</span>
+                  </div>
+                  <p id="sample-status" class="sample-status" role="status" aria-live="polite"></p>
+                </div>
+                <div class="sample-preview" aria-live="polite">
+                  <p class="sample-preview-label">Deterministic preview</p>
+                  <div id="sample-preview-empty" class="empty-preview">
+                    Start typing to see how a note is classified. This preview uses simple rules, not AI.
+                    preview, not AI output.
+                  </div>
+                  <div id="sample-preview-card" class="sample-entry" hidden>
+                    <div class="sample-entry-top">
+                      <span id="sample-preview-kind" class="chip">Note</span>
+                      <span class="organized-time">Your sample</span>
+                    </div>
+                    <p id="sample-preview-text" class="sample-entry-text"></p>
+                    <div class="organized-bottom">
+                      <span id="sample-preview-project" class="project-tag">No project</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="panel-day" role="tabpanel" aria-labelledby="tab-day" tabindex="0" hidden>
+              <div class="sample-day-head">
+                <p class="sample-day-date">Wed, Dec 23, 2026 · America/Edmonton (sample day)</p>
+                <p class="field-hint">Your notes stay in this browser tab.</p>
+              </div>
+              <ul id="sample-day-list" class="sample-day-list" aria-label="Sample day items"></ul>
+              <div class="sample-tasks">
+                <h3>Open sample follow-ups</h3>
+                <ul>
+                  <li><span class="task-due overdue">Overdue since Tue, Dec 22</span> Draft the Cedar Portal pilot recap for the Friday review</li>
+                  <li><span class="task-due">Due today</span> Add an Atlas Docs import troubleshooting section</li>
+                  <li><span class="task-due">Due Thu, Dec 24</span> Confirm Cedar Portal empty-state copy with design</li>
+                </ul>
+              </div>
+            </section>
+
+            <section id="panel-report" role="tabpanel" aria-labelledby="tab-report" tabindex="0" hidden>
+              <article class="sample-report">
+                <p class="sample-report-kicker">Week of Dec 21 – Dec 23 · sample draft</p>
+                <h3>Week in brief</h3>
+                <p>
+                  A focused, steady week: Cedar Portal moved from pilot preparation into a green
+                  staging build, Beacon API’s notification bug was closed and its retry dashboard
+                  reviewed, and Atlas Docs shipped export improvements.
+                </p>
+                <h3>Highlights</h3>
+                <ul>
+                  <li><strong>Cedar Portal</strong> — staging is green; pilot build passed the end-to-end checklist. Reviewers want the document list grouped by section.</li>
+                  <li><strong>Beacon API</strong> — fixed duplicate notifications, added a retry regression check and added alert thresholds for the retry backlog.</li>
+                  <li><strong>Atlas Docs</strong> — download export preserves headings and links; fixed a broken anchor in the import guide.</li>
+                </ul>
+                <h3>Next week</h3>
+                <ol>
+                  <li>Run the Beacon API release checklist and verify alerts.</li>
+                  <li>Share the Cedar Portal pilot recap.</li>
+                  <li>Finish the Atlas Docs import troubleshooting section.</li>
+                </ol>
+                <p id="sample-report-custom-note" class="sample-report-footnote" hidden>
+                  Your custom notes stay in this browser tab and are not added to this prewritten
+                  report.
+                </p>
+              </article>
+            </section>
+
+            <section id="panel-ask" role="tabpanel" aria-labelledby="tab-ask" tabindex="0" hidden>
+              <div class="sample-ask">
+                <p class="sample-ask-q"><span>Sample question:</span> “When did I fix the duplicate notification bug?”</p>
+                <p class="sample-ask-label">Sample answer</p>
+                <p>
+                  The duplicate notification bug in Beacon API was fixed on Monday, Dec 14, 2026
+                  and verified again on Friday, Dec 18, 2026 after the retry regression check
+                  passed in staging.
+                </p>
+                <p class="sample-ask-sources">
+                  From sample days:
+                  <button class="pill-button" type="button" data-sample-day="2026-12-14">Mon, Dec 14, 2026</button>
+                  <button class="pill-button" type="button" data-sample-day="2026-12-18">Fri, Dec 18, 2026</button>
+                </p>
+                <p class="field-hint">
+                  In the real app, Ask reads a bounded selection of saved notes and daily logs; it
+                  does not summarise your entire history or invent totals.
+                </p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="section shell" id="features" aria-labelledby="features-title">
+        <div class="section-head">
+          <p class="eyebrow">Verified features</p>
+          <h2 id="features-title">Quietly useful, end to end</h2>
+          <p class="section-intro">
+            Every item below maps to the current application code and UI. Capture works without AI;
+            optional Gemini features hide themselves when no key is configured.
+          </p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3>Capture</h3>
+            <p>Meet the work where it happens.</p>
+            <ul>
+              <li>Web composer for notes, meetings, wins and to-dos</li>
+              <li>Telegram text, share-sheet and forward capture</li>
+              <li>MCP capture from Codex or another MCP client</li>
+              <li>Source provenance: web, Telegram or AI tool</li>
+            </ul>
+          </article>
+          <article class="feature-card">
+            <h3>Search &amp; history</h3>
+            <p>Find the detail you need, then jump back to the day.</p>
+            <ul>
+              <li>Full-text search across notes and daily logs</li>
+              <li>Browse and edit any past day in one workspace</li>
+              <li>Project hashtags (<code>#project</code>) for filtering</li>
+              <li>Bounded Ask questions with matching source days</li>
+            </ul>
+          </article>
+          <article class="feature-card">
+            <h3>Tasks &amp; reminders</h3>
+            <p>Follow-ups stay visible without a separate tracker.</p>
+            <ul>
+              <li>To-dos from prefixes or natural language</li>
+              <li>Due dates such as “by Friday” with overdue labels</li>
+              <li>Done, snooze a week, drop and reopen</li>
+              <li>Open tasks surfaced on the workspace and nudged by the worker</li>
+            </ul>
+          </article>
+          <article class="feature-card">
+            <h3>Reports</h3>
+            <p>Draft the update, then edit before sharing.</p>
+            <ul>
+              <li>Daily logs, standups, weekly summaries and monthly wins</li>
+              <li>Performance review drafts for preset or custom periods</li>
+              <li>Type and period filters with paginated report history</li>
+              <li>Copy, download as Markdown, or rewrite shorter/formal/manager-ready</li>
+            </ul>
+          </article>
+          <article class="feature-card">
+            <h3>Automation</h3>
+            <p>A small worker does the remembering for you.</p>
+            <ul>
+              <li>Evening reminder, morning standup and weekly/monthly reports</li>
+              <li>Timezone and schedule settings</li>
+              <li>Skip weekends and editable days off</li>
+              <li>Leased job claims so scheduled work is not duplicated</li>
+            </ul>
+          </article>
+          <article class="feature-card">
+            <h3>MCP for AI tools</h3>
+            <p>Capture and read work with explicit, revocable access.</p>
+            <ul>
+              <li>35 typed tools over stdio or Streamable HTTP</li>
+              <li>Add-only (capture) vs full journal access</li>
+              <li>Per-device tokens stored as SHA-256 hashes; revoke immediately</li>
+              <li>Idempotent retries with request IDs and conflict rejection</li>
+            </ul>
+          </article>
+        </div>
+        <div class="also-included">
+          <h3>Also included</h3>
+          <ul class="inline-list">
+            <li>Privacy words and automatic email hiding before AI requests</li>
+            <li>Metadata-only AI usage log (no prompts or responses stored)</li>
+            <li>Markdown/ZIP export of days, reports and action items</li>
+            <li>Light and dark themes plus responsive layout</li>
+            <li>Command palette and keyboard shortcuts</li>
+            <li>Owner allowlist and optional local owner password login</li>
+          </ul>
+          <p class="feature-note">
+            <a href="https://github.com/sandeepyeg/worklog-public/blob/main/docs/showcase/feature-inventory.md">Explore the verified feature inventory</a>
+            for the full breakdown and implementation details.
+          </p>
+        </div>
+      </section>
+
+      <section class="section shell" id="screenshots" aria-labelledby="screenshots-title">
+        <div class="section-head">
+          <p class="eyebrow">Inside the app</p>
+          <h2 id="screenshots-title">Inside Worklog</h2>
+          <p class="section-intro">
+            Workspace, reports, tasks, connections and mobile views from the Worklog application.
+            Select any screenshot to enlarge it.
+          </p>
+        </div>
+        <div class="gallery">
+          <figure class="gallery-wide">
+            <button
+              class="shot-button"
+              type="button"
+              data-lightbox
+              data-src="assets/screenshots/01-workspace-desktop.webp"
+              data-title="Workspace"
+              data-caption="Day workspace with quick capture, a saved daily log draft, notes and open to-dos."
+              aria-label="Enlarge screenshot: Workspace"
+            >
+              <img
+                src="assets/screenshots/01-workspace-desktop.webp"
+                width="1440"
+                height="1120"
+                loading="lazy"
+                decoding="async"
+                alt="Worklog workspace with quick capture, saved items and open to-dos."
+              />
+            </button>
+            <figcaption><strong>Workspace</strong> — capture, notes, daily log and tasks in one day view.</figcaption>
+          </figure>
+          <figure>
+            <button
+              class="shot-button"
+              type="button"
+              data-lightbox
+              data-src="assets/screenshots/03-reports-desktop.webp"
+              data-title="Reports"
+              data-caption="Report list with type and period filters, standup, weekly, monthly and review summaries."
+              aria-label="Enlarge screenshot: Reports"
+            >
+              <img
+                src="assets/screenshots/03-reports-desktop.webp"
+                width="1440"
+                height="1120"
+                loading="lazy"
+                decoding="async"
+                alt="Reports list with filters and report summaries."
+              />
+            </button>
+            <figcaption><strong>Reports</strong> — filters, pagination and report history.</figcaption>
+          </figure>
+          <figure>
+            <button
+              class="shot-button"
+              type="button"
+              data-lightbox
+              data-src="assets/screenshots/04-weekly-report.webp"
+              data-title="Weekly report"
+              data-caption="Open weekly report dialog with coherent highlights and project sections."
+              aria-label="Enlarge screenshot: Weekly report"
+            >
+              <img
+                src="assets/screenshots/04-weekly-report.webp"
+                width="1440"
+                height="1120"
+                loading="lazy"
+                decoding="async"
+                alt="Weekly report dialog with highlights, project sections and next week."
+              />
+            </button>
+            <figcaption><strong>Weekly report</strong> — readable, editable Markdown in a dialog.</figcaption>
+          </figure>
+          <figure>
+            <button
+              class="shot-button"
+              type="button"
+              data-lightbox
+              data-src="assets/screenshots/05-connections.webp"
+              data-title="Connections"
+              data-caption="Per-device MCP connections with scopes, last-used times and revocation."
+              aria-label="Enlarge screenshot: Connections"
+            >
+              <img
+                src="assets/screenshots/05-connections.webp"
+                width="1440"
+                height="1120"
+                loading="lazy"
+                decoding="async"
+                alt="Connections settings showing MCP connection names, scopes and revocation controls."
+              />
+            </button>
+            <figcaption><strong>Connections</strong> — per-device tokens with scopes and revocation.</figcaption>
+          </figure>
+          <figure class="gallery-phone">
+            <button
+              class="shot-button"
+              type="button"
+              data-lightbox
+              data-src="assets/screenshots/08-workspace-mobile.webp"
+              data-title="Mobile workspace"
+              data-caption="Mobile workspace at 390px with capture, saved items and follow-up tasks."
+              aria-label="Enlarge screenshot: Mobile workspace"
+            >
+              <img
+                src="assets/screenshots/08-workspace-mobile.webp"
+                width="780"
+                height="2508"
+                loading="lazy"
+                decoding="async"
+                alt="Mobile Worklog workspace showing the capture box, saved items and follow-up tasks."
+              />
+            </button>
+            <figcaption><strong>Mobile workspace</strong> — responsive layout at 390px.</figcaption>
+          </figure>
+          <figure class="gallery-phone">
+            <button
+              class="shot-button"
+              type="button"
+              data-lightbox
+              data-src="assets/screenshots/09-report-mobile.webp"
+              data-title="Mobile report dialog"
+              data-caption="Mobile weekly report dialog at 390px (2x capture). The dialog scrolls internally."
+              aria-label="Enlarge screenshot: Mobile report dialog"
+            >
+              <img
+                src="assets/screenshots/09-report-mobile.webp"
+                width="780"
+                height="1688"
+                loading="lazy"
+                decoding="async"
+                alt="Mobile report dialog showing the weekly summary in a scrollable dialog."
+              />
+            </button>
+            <figcaption><strong>Mobile report</strong> — the weekly summary stays readable on a phone.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section shell" id="mcp" aria-labelledby="mcp-title">
+        <div class="mcp-panel">
+          <div class="section-head">
+            <p class="eyebrow">MCP &amp; developer access</p>
+            <h2 id="mcp-title">Built for AI tools, without giving them the keys</h2>
+            <p class="section-intro">
+              A capture-only token can add notes, meetings, wins and to-dos. A full token can also
+              read and manage history, tasks, reports, settings and exports when you ask. Tokens
+              are per device, stored only as SHA-256 hashes, rate-limited and revocable immediately.
+            </p>
+          </div>
+          <div class="mcp-grid">
+            <div>
+              <ul class="mcp-points">
+                <li><strong>Scoped access</strong> — add-only capture vs full journal access.</li>
+                <li><strong>Safe retries</strong> — a request ID makes retries idempotent; conflicting payloads are rejected.</li>
+                <li><strong>Provenance</strong> — optional client name and source link appear in entry details and exports.</li>
+                <li><strong>No shared secret</strong> — browser session cookies never authenticate API requests.</li>
+              </ul>
+              <p class="field-hint">
+                Use the URL and token from your own Connections settings.
+              </p>
+            </div>
+            <pre class="code-block" aria-label="Example MCP configuration"><code>[mcp_servers.worklog]
+url = "https://your-worklog.example/api/mcp"
+http_headers = { Authorization = "Bearer YOUR_TOKEN" }
+tool_timeout_sec = 180</code></pre>
+          </div>
+          <details class="tool-details">
+            <summary>View all 35 MCP tools</summary>
+            <div class="tool-groups">
+              <div>
+                <h3>Journal &amp; capture</h3>
+                <ul>
+                  <li><code>add_entry</code></li>
+                  <li><code>list_entries</code></li>
+                  <li><code>update_entry</code></li>
+                  <li><code>delete_entry</code></li>
+                  <li><code>get_entry</code></li>
+                  <li><code>get_overview</code></li>
+                  <li><code>get_last_entry</code></li>
+                  <li><code>list_projects</code></li>
+                </ul>
+              </div>
+              <div>
+                <h3>Tasks</h3>
+                <ul>
+                  <li><code>list_todos</code></li>
+                  <li><code>update_todo</code></li>
+                  <li><code>edit_todo</code></li>
+                </ul>
+                <h3>Search &amp; Ask</h3>
+                <ul>
+                  <li><code>search</code></li>
+                  <li><code>ask_log</code></li>
+                </ul>
+              </div>
+              <div>
+                <h3>Daily logs</h3>
+                <ul>
+                  <li><code>list_daily_logs</code></li>
+                  <li><code>get_daily_log</code></li>
+                  <li><code>save_daily_log</code></li>
+                  <li><code>generate_daily_log</code></li>
+                  <li><code>approve_daily_log</code></li>
+                  <li><code>delete_daily_log</code></li>
+                </ul>
+                <h3>Reports &amp; rewrites</h3>
+                <ul>
+                  <li><code>list_reports</code></li>
+                  <li><code>get_report</code></li>
+                  <li><code>save_report</code></li>
+                  <li><code>generate_report</code></li>
+                  <li><code>delete_report</code></li>
+                  <li><code>rewrite_content</code></li>
+                </ul>
+              </div>
+              <div>
+                <h3>Settings, privacy &amp; usage</h3>
+                <ul>
+                  <li><code>get_settings</code></li>
+                  <li><code>update_settings</code></li>
+                  <li><code>list_days_off</code></li>
+                  <li><code>add_days_off</code></li>
+                  <li><code>remove_day_off</code></li>
+                  <li><code>list_privacy_terms</code></li>
+                  <li><code>save_privacy_term</code></li>
+                  <li><code>delete_privacy_term</code></li>
+                  <li><code>get_ai_usage</code></li>
+                </ul>
+                <h3>Export</h3>
+                <ul>
+                  <li><code>get_export_link</code></li>
+                </ul>
+              </div>
+            </div>
+            <p class="field-hint">
+              Add-only credentials expose only <code>add_entry</code>. Generation tools reuse the
+              same privacy-filtered services as the web app and require optional Gemini
+              configuration.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="section shell" id="self-host" aria-labelledby="self-host-title">
+        <div class="selfhost-grid">
+          <div>
+            <p class="eyebrow">Self-host &amp; privacy</p>
+            <h2 id="self-host-title">Self-host it. Own the record.</h2>
+            <p class="section-intro">
+              Worklog is a single-user journal you run with Docker Compose: a Next.js web app, a
+              small worker and PostgreSQL 16. There is no hosted signup, telemetry or multi-tenant
+              team layer.
+            </p>
+            <p>
+              Access is limited to an allowlist and optional local owner password login. Privacy
+              words and email addresses are redacted before text is sent to Gemini and restored in
+              what it writes back. AI usage records only metadata — purpose, model, sizes, timing
+              and status — never prompts or responses.
+            </p>
+            <p class="field-hint">
+              AI features are optional and use Gemini when configured. Privacy words and email
+              addresses are redacted before text is sent, and only request metadata is stored.
+              Review your organisation's AI policy before sending confidential work notes. Without
+              a Gemini key, capture, search, tasks, reports and export all work; AI buttons stay
+              out of the way.
+            </p>
+            <div class="link-row">
+              <a class="button button-primary" href="https://github.com/sandeepyeg/worklog-public#self-host-with-docker-compose">Self-host with Docker Compose</a>
+              <a class="button button-outline" href="https://github.com/sandeepyeg/worklog-public">View source</a>
+            </div>
+          </div>
+          <aside class="privacy-card" aria-label="Privacy and access summary">
+            <h3>What stays under your control</h3>
+            <ul>
+              <li>Your own PostgreSQL database and Markdown/ZIP export</li>
+              <li>Original notes kept separate from AI drafts</li>
+              <li>Revocable per-device MCP tokens</li>
+              <li>Owner-only access with an allowlist and optional local password login</li>
+            </ul>
+            <p>
+              Run it on your own domain. The interactive sample above runs entirely in your
+              browser.
+            </p>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-row">
+        <div class="footer-brand">
+          <img class="brand-mark" src="assets/worklog-mark.svg" width="36" height="36" alt="" />
+          <div>
+            <p class="footer-name">Worklog</p>
+            <p class="footer-note">Self-hosted work journal. Capture, organize and remember your work.</p>
+          </div>
+        </div>
+        <nav class="footer-links" aria-label="Project links">
+          <a href="https://github.com/sandeepyeg/worklog-public">Source</a>
+          <a href="https://github.com/sandeepyeg/worklog-public/blob/main/LICENSE">MIT licence</a>
+          <a href="https://github.com/sandeepyeg/worklog-public/blob/main/docs/showcase/feature-inventory.md">Feature inventory</a>
+          <a href="https://sandeepbuilds.com/">Portfolio</a>
+        </nav>
+      </div>
+    </footer>
+
+    <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-title">
+      <div class="lightbox-inner">
+        <div class="lightbox-head">
+          <div>
+            <h2 id="lightbox-title">Screenshot</h2>
+            <p id="lightbox-caption" class="lightbox-caption"></p>
+          </div>
+          <button id="lightbox-close" class="button button-outline button-small" type="button">Close</button>
+        </div>
+        <img id="lightbox-image" src="assets/screenshots/01-workspace-desktop.webp" width="1440" height="1120" alt="" />
+        <div class="lightbox-foot">
+          <button id="lightbox-prev" class="button button-quiet button-small" type="button">Previous</button>
+          <span id="lightbox-position" class="field-hint"></span>
+          <button id="lightbox-next" class="button button-quiet button-small" type="button">Next</button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
+

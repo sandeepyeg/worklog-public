@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { NavUser } from "@/components/nav-user";
+import { WorklogMark } from "@/components/worklog-mark";
 import {
   Sidebar,
   SidebarContent,
@@ -67,12 +68,7 @@ export function AppSidebar({ user }: { user: SessionUser }) {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" tooltip="Worklog" render={<Link href="/today" />}>
-              <span
-                aria-hidden
-                className="bg-primary text-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg text-sm font-semibold"
-              >
-                W
-              </span>
+              <WorklogMark className="size-9" />
               <span className="font-semibold">Worklog</span>
             </SidebarMenuButton>
           </SidebarMenuItem>

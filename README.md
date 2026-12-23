@@ -10,6 +10,10 @@ Worklog is a self-hosted, single-user journal for tracking what you did at work 
 - **Organize** entries with project tags and due dates, search your history, and export it as Markdown.
 - **Draft** daily logs, standups, and reports with optional Gemini integration. AI drafts are editable and your original notes are preserved.
 
+## Showcase
+
+A standalone static product page lives in [`showcase/`](./showcase/) with real application screenshots from a fictional demo week. The verified feature inventory is in [`docs/showcase/feature-inventory.md`](./docs/showcase/feature-inventory.md); seed, privacy and capture details are in [`docs/showcase/README.md`](./docs/showcase/README.md) and [`docs/showcase/screenshot-manifest.json`](./docs/showcase/screenshot-manifest.json). The showcase is prepared for static hosting at `https://worklog.sandeepbuilds.com/showcase/` (not yet published; see `docs/showcase/README.md` for the staged release and path-routing procedure). The private Worklog root, `/login`, app routes, MCP and authentication are unchanged.
+
 ## Self-host with Docker Compose
 
 The included Compose file runs the web app, background worker, and PostgreSQL 16. You need Docker with Compose and a Google OAuth web client for sign-in. Telegram and Gemini are optional.

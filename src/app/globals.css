@@ -140,3 +140,20 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Worklog brand mark */
+.worklog-mark {
+  --wm-tile: #f5f3ee;
+  --wm-ink: #1e2a2e;
+  --wm-accent: #c36b45;
+  --wm-rim: rgba(30, 42, 46, 0.16);
+  display: block;
+  flex: none;
+}
+
+
+/* Sidebar menu buttons intentionally force child icons to 1rem; keep the brand mark prominent. */
+.worklog-mark.size-9 {
+  width: 2.25rem;
+  height: 2.25rem;
+}
