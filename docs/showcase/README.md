@@ -132,18 +132,16 @@ lightbox.
   `127.0.0.1:8087`. Verify rule ordering/precedence before any DNS switch:
   `https://worklog.sandeepbuilds.com/showcase/` must serve the showcase while
   `/login`, `/`, `/today` and `/api/mcp` still reach the private Worklog app.
-  If the tunnel/dashboard cannot express or order path rules safely, **do not
-  modify the personal hostname route**; use the fallback dedicated hostname
-  `worklog-showcase.sandeepbuilds.com` → the same `127.0.0.1:8087` origin (requires
-  its own Cloudflare Public Hostname/DNS record; no "demo" in the name).
+  Verify the path rule is evaluated before the existing root route; the personal
+  root route to port 8085 must remain untouched. If path routing cannot be applied
+  or ordered safely, stop and report instead of changing the personal root route.
 - **TLS:** Cloudflare terminates public TLS at the edge (existing Universal SSL
   wildcard for `*.sandeepbuilds.com`); tunnel connects to loopback HTTP. No origin
   certificate is needed. No WAF/bot/shared Cloudflare rule changes.
 - **Cookie note:** because `/showcase/` shares the hostname, browsers may send the
   private HttpOnly Worklog session cookie with requests to `/showcase/...`; the
   static nginx serves static files only, does not log cookies or echo headers, and
-  has no server-side app/auth code. If the owner prefers full origin separation, use
-  the fallback hostname instead.
+  has no server-side app/auth code.
 
 ### Staged release package (prepared; not applied)
 
@@ -152,7 +150,7 @@ Owner-facing staged package:
 
 - `site/showcase/` — static copy of `showcase/` with checksum manifest.
 - `routing/cloudflare-public-hostname.md` — exact tunnel rule, path precedence test,
-  DNS/TLS prerequisites and fallback hostname.
+  test and DNS/TLS prerequisites.
 - `portfolio/` — staged portfolio branch `content/worklog-showcase-link` adding
   `liveUrl: https://worklog.sandeepbuilds.com/showcase/` to the Worklog card and
   matching tests/README wording; **not merged or deployed**.
@@ -187,8 +185,8 @@ Owner-facing staged package:
    `sandeepbuilds.com`, path `showcase`, service `http://127.0.0.1:8087` (HTTP).
    Do not edit the existing `worklog.sandeepbuilds.com` root/empty-path route to
    `8085`. Save and immediately verify path precedence (if the dashboard does not
-   support path-specific hostnames or orders it below the root rule, delete the new
-   rule and stop; use fallback `worklog-showcase.sandeepbuilds.com`).
+   applied before the root route, delete the new rule and stop rather than changing
+   the personal root route.
 5. **Public smoke checks:**
    - `https://worklog.sandeepbuilds.com/showcase/` → 200; direct reload, assets and
      screenshot/logo 200; trailing slash works; `/showcase` redirects to
@@ -214,8 +212,7 @@ Owner-facing staged package:
   from the existing tunnel (not the root route). Confirm
   `https://worklog.sandeepbuilds.com/showcase/` no longer serves the static showcase
   (returns the private app's normal auth/404 behaviour), while `/` and `/login`
-  remain unchanged. If fallback hostname was used, delete its Public Hostname/DNS
-  record instead.
+  remain unchanged.
 - **Static artifact rollback:** if a previous `worklog-showcase` container/release
   exists, `docker rm -f worklog-showcase` and recreate only that container mounting
   the previous release directory; verify origin index/asset checks and public
