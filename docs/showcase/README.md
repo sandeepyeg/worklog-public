@@ -146,7 +146,7 @@ lightbox.
 ### Staged release package (prepared; not applied)
 
 Owner-facing staged package:
-`C:\Users\sjoha\Documents\Codex\2026-12-23\you\work\outputs\worklog-showcase\staged-release\`
+`C:\Users\sjoha\Documents\Codex\2026-12-23\you\outputs\worklog-showcase\staged-release\`
 
 - `site/showcase/` — static copy of `showcase/` with checksum manifest.
 - `routing/cloudflare-public-hostname.md` — exact tunnel rule, path precedence test,
