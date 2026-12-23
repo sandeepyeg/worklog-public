@@ -12,7 +12,7 @@ Worklog is a self-hosted, single-user journal for tracking what you did at work 
 
 ## Showcase
 
-A standalone static product page lives in [`showcase/`](./showcase/) with real application screenshots from a fictional demo week. The verified feature inventory is in [`docs/showcase/feature-inventory.md`](./docs/showcase/feature-inventory.md); seed, privacy and capture details are in [`docs/showcase/README.md`](./docs/showcase/README.md) and [`docs/showcase/screenshot-manifest.json`](./docs/showcase/screenshot-manifest.json). The intended public destination is `https://sandeepbuilds.com/worklog/` (static hosting on the portfolio site; the private Worklog app and its authentication are unchanged).
+A standalone static product page lives in [`showcase/`](./showcase/) with real application screenshots from a fictional demo week. The verified feature inventory is in [`docs/showcase/feature-inventory.md`](./docs/showcase/feature-inventory.md); seed, privacy and capture details are in [`docs/showcase/README.md`](./docs/showcase/README.md) and [`docs/showcase/screenshot-manifest.json`](./docs/showcase/screenshot-manifest.json). The showcase is prepared for static hosting at `https://worklog.sandeepbuilds.com/showcase/` (not yet published; see `docs/showcase/README.md` for the staged release and path-routing procedure). The private Worklog root, `/login`, app routes, MCP and authentication are unchanged.
 
 ## Self-host with Docker Compose
 
