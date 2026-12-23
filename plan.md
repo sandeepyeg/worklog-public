@@ -261,7 +261,7 @@ Each phase ends with a working, committed state.
 
 - [x] Expiring scheduler claims, ownership-safe completion/release, and saved-report reuse on retries.
 - [x] Ask retrieves common calendar periods, full matching daily logs, and raw notes for days without drafts; bounded context is identified to the AI.
-- [x] Verified with an isolated Postgres database, synthetic records, and a mocked Gemini response; lint and typecheck pass. No CI or additional dependencies.
+- [x] Verified with an isolated Postgres database, synthetic records, and a mocked Gemini response; lint and typecheck pass. No additional dependencies. CI was added later (GitHub Actions runs lint, typecheck, build and the stdio/HTTP MCP suites against disposable PostgreSQL databases); see the README for the check commands.
 - [x] Real Gemini checks with human-style historical notes; local model fallbacks configured after the single-model setup returned HTTP 503. Tagged manual samples and an AI draft are available locally, with record IDs retained for cleanup.
 
 ---
