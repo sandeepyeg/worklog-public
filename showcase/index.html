@@ -88,18 +88,18 @@
               src="assets/screenshots/01-workspace-desktop.webp"
               width="1440"
               height="1120"
-              alt="Worklog desktop workspace showing a quick capture box, saved notes, a daily log draft and open to-dos for fictional demo data."
+              alt="Worklog desktop workspace showing a quick capture box, saved notes, a daily log draft and open to-dos."
               fetchpriority="high"
               decoding="async"
             />
           </div>
-          <figcaption>Real Worklog UI with fictional demo data (seed reference 23 Dec 2026).</figcaption>
+          <figcaption>Real Worklog workspace — capture, notes, daily log and tasks.</figcaption>
         </figure>
       </section>
 
       <section class="section shell" id="how" aria-labelledby="how-title">
         <div class="section-head">
-          <p class="eyebrow">Fiction, one note through the system</p>
+          <p class="eyebrow">One note, end to end</p>
           <h2 id="how-title">Capture → organize → remember</h2>
           <p class="section-intro">
             One quick note is enough. Worklog keeps the original wording, indexes it for search,
@@ -146,19 +146,18 @@
                 checklist is in progress.
               </p>
             </div>
-            <p class="step-meta">Seeded example draft; you review and edit before sharing</p>
+            <p class="step-meta">Editable draft — review and share when ready</p>
           </li>
         </ol>
       </section>
 
       <section class="section shell" id="sample" aria-labelledby="sample-title">
         <div class="section-head">
-          <p class="eyebrow">Interactive sample · fictional data · no live AI</p>
-          <h2 id="sample-title">A small sample of the daily flow</h2>
+          <p class="eyebrow">Interactive sample · no live AI</p>
+          <h2 id="sample-title">Try the daily flow</h2>
           <p class="section-intro">
-            Everything here is prewritten fictional data and browser-memory state. Add a short
-            sample note, switch views, or reset. No server, database, MCP, Telegram or AI provider
-            is called.
+            Add a short note, switch views, or reset. Everything stays in this browser tab —
+            no account, server or AI call is needed.
           </p>
         </div>
         <div class="sample-shell">
@@ -198,7 +197,7 @@
                 <div class="sample-preview" aria-live="polite">
                   <p class="sample-preview-label">Deterministic preview</p>
                   <div id="sample-preview-empty" class="empty-preview">
-                    Start typing to see how the sample classifies a note. This is a fixed rule-based
+                    Start typing to see how a note is classified. This preview uses simple rules, not AI.
                     preview, not AI output.
                   </div>
                   <div id="sample-preview-card" class="sample-entry" hidden>
@@ -218,7 +217,7 @@
             <section id="panel-day" role="tabpanel" aria-labelledby="tab-day" tabindex="0" hidden>
               <div class="sample-day-head">
                 <p class="sample-day-date">Wed, Dec 23, 2026 · America/Edmonton (sample day)</p>
-                <p class="field-hint">Fictional fixtures plus any notes you add in this browser tab.</p>
+                <p class="field-hint">Your notes stay in this browser tab.</p>
               </div>
               <ul id="sample-day-list" class="sample-day-list" aria-label="Sample day items"></ul>
               <div class="sample-tasks">
@@ -233,7 +232,7 @@
 
             <section id="panel-report" role="tabpanel" aria-labelledby="tab-report" tabindex="0" hidden>
               <article class="sample-report">
-                <p class="sample-report-kicker">Week of Dec 21 – Dec 23 · seeded example draft</p>
+                <p class="sample-report-kicker">Week of Dec 21 – Dec 23 · sample draft</p>
                 <h3>Week in brief</h3>
                 <p>
                   A focused, steady week: Cedar Portal moved from pilot preparation into a green
@@ -253,8 +252,8 @@
                   <li>Finish the Atlas Docs import troubleshooting section.</li>
                 </ol>
                 <p id="sample-report-custom-note" class="sample-report-footnote" hidden>
-                  Your custom sample notes are kept in browser memory only. They are not added to
-                  this prewritten report and no AI is called.
+                  Your custom notes stay in this browser tab and are not added to this prewritten
+                  report.
                 </p>
               </article>
             </section>
@@ -262,7 +261,7 @@
             <section id="panel-ask" role="tabpanel" aria-labelledby="tab-ask" tabindex="0" hidden>
               <div class="sample-ask">
                 <p class="sample-ask-q"><span>Sample question:</span> “When did I fix the duplicate notification bug?”</p>
-                <p class="sample-ask-label">Fixed sample answer · not generated by a live model</p>
+                <p class="sample-ask-label">Sample answer</p>
                 <p>
                   The duplicate notification bug in Beacon API was fixed on Monday, Dec 14, 2026
                   and verified again on Friday, Dec 18, 2026 after the retry regression check
@@ -365,9 +364,8 @@
             <li>Owner allowlist and optional local owner password login</li>
           </ul>
           <p class="feature-note">
-            <strong>Not included:</strong> voice-note transcription, PWA/offline install, PDF export,
-            team or manager dashboards, native apps, and automatic Git/Jira/calendar sync.
-            <a href="https://github.com/sandeepyeg/worklog-public/blob/main/docs/showcase/feature-inventory.md">Read the verified feature inventory</a>.
+            <a href="https://github.com/sandeepyeg/worklog-public/blob/main/docs/showcase/feature-inventory.md">Explore the verified feature inventory</a>
+            for the full breakdown and implementation details.
           </p>
         </div>
       </section>
@@ -375,10 +373,10 @@
       <section class="section shell" id="screenshots" aria-labelledby="screenshots-title">
         <div class="section-head">
           <p class="eyebrow">Inside the app</p>
-          <h2 id="screenshots-title">Real screens, fictional week</h2>
+          <h2 id="screenshots-title">Inside Worklog</h2>
           <p class="section-intro">
-            Captured from the actual Worklog application running against an isolated demo database
-            with fictional projects and a sample work week. Select any screenshot to enlarge it.
+            Workspace, reports, tasks, connections and mobile views from the Worklog application.
+            Select any screenshot to enlarge it.
           </p>
         </div>
         <div class="gallery">
@@ -389,7 +387,7 @@
               data-lightbox
               data-src="assets/screenshots/01-workspace-desktop.webp"
               data-title="Workspace"
-              data-caption="Day workspace with quick capture, a saved daily log draft, notes and open to-dos. Fictional demo data."
+              data-caption="Day workspace with quick capture, a saved daily log draft, notes and open to-dos."
               aria-label="Enlarge screenshot: Workspace"
             >
               <img
@@ -410,7 +408,7 @@
               data-lightbox
               data-src="assets/screenshots/03-reports-desktop.webp"
               data-title="Reports"
-              data-caption="Report list with type and period filters over seeded standup, weekly, monthly and review examples."
+              data-caption="Report list with type and period filters, standup, weekly, monthly and review summaries."
               aria-label="Enlarge screenshot: Reports"
             >
               <img
@@ -419,10 +417,10 @@
                 height="1120"
                 loading="lazy"
                 decoding="async"
-                alt="Reports list with filters and six seeded example reports."
+                alt="Reports list with filters and report summaries."
               />
             </button>
-            <figcaption><strong>Reports</strong> — filters, pagination and seeded examples.</figcaption>
+            <figcaption><strong>Reports</strong> — filters, pagination and report history.</figcaption>
           </figure>
           <figure>
             <button
@@ -431,7 +429,7 @@
               data-lightbox
               data-src="assets/screenshots/04-weekly-report.webp"
               data-title="Weekly report"
-              data-caption="Open weekly report dialog with coherent highlights and project sections. Seeded example draft, not live AI output."
+              data-caption="Open weekly report dialog with coherent highlights and project sections."
               aria-label="Enlarge screenshot: Weekly report"
             >
               <img
@@ -452,7 +450,7 @@
               data-lightbox
               data-src="assets/screenshots/05-connections.webp"
               data-title="Connections"
-              data-caption="MCP connections with safe sample names and scopes. No raw tokens are shown; token hashes are stored only in the demo database."
+              data-caption="Per-device MCP connections with scopes, last-used times and revocation."
               aria-label="Enlarge screenshot: Connections"
             >
               <img
@@ -461,10 +459,10 @@
                 height="1120"
                 loading="lazy"
                 decoding="async"
-                alt="Connections settings showing sample MCP connection names, scopes and no raw tokens."
+                alt="Connections settings showing MCP connection names, scopes and revocation controls."
               />
             </button>
-            <figcaption><strong>Connections</strong> — safe sample names and scopes, no raw tokens.</figcaption>
+            <figcaption><strong>Connections</strong> — per-device tokens with scopes and revocation.</figcaption>
           </figure>
           <figure class="gallery-phone">
             <button
@@ -473,7 +471,7 @@
               data-lightbox
               data-src="assets/screenshots/08-workspace-mobile.webp"
               data-title="Mobile workspace"
-              data-caption="Mobile workspace at 390px (2x capture). Full-page fictional demo day with capture, items and tasks."
+              data-caption="Mobile workspace at 390px with capture, saved items and follow-up tasks."
               aria-label="Enlarge screenshot: Mobile workspace"
             >
               <img
@@ -509,10 +507,6 @@
             <figcaption><strong>Mobile report</strong> — the weekly summary stays readable on a phone.</figcaption>
           </figure>
         </div>
-        <p class="gallery-note">
-          Screenshots use fictional data from the isolated showcase seed (reference date 23 Dec
-          2026). The seeded reports and drafts are stored examples, not live model runs.
-        </p>
       </section>
 
       <section class="section shell" id="mcp" aria-labelledby="mcp-title">
@@ -535,8 +529,7 @@
                 <li><strong>No shared secret</strong> — browser session cookies never authenticate API requests.</li>
               </ul>
               <p class="field-hint">
-                Example configuration only. Replace the URL and token with values from your own
-                Connections settings. The placeholder below is not a real endpoint or token.
+                Use the URL and token from your own Connections settings.
               </p>
             </div>
             <pre class="code-block" aria-label="Example MCP configuration"><code>[mcp_servers.worklog]
@@ -638,11 +631,11 @@ tool_timeout_sec = 180</code></pre>
               and status — never prompts or responses.
             </p>
             <p class="field-hint">
-              Self-hosting is not end-to-end encryption, and it does not control what an AI provider
-              does with data it receives. On Gemini’s free tier, Google may use inputs to improve
-              its products; check your organisation’s AI policy before sending confidential work
-              notes. Without a Gemini key, capture, search, tasks, reports list and export still
-              work; AI buttons are hidden.
+              AI features are optional and use Gemini when configured. Privacy words and email
+              addresses are redacted before text is sent, and only request metadata is stored.
+              Review your organisation's AI policy before sending confidential work notes. Without
+              a Gemini key, capture, search, tasks, reports and export all work; AI buttons stay
+              out of the way.
             </p>
             <div class="link-row">
               <a class="button button-primary" href="https://github.com/sandeepyeg/worklog-public#self-host-with-docker-compose">Self-host with Docker Compose</a>
@@ -655,11 +648,11 @@ tool_timeout_sec = 180</code></pre>
               <li>Your own PostgreSQL database and Markdown/ZIP export</li>
               <li>Original notes kept separate from AI drafts</li>
               <li>Revocable per-device MCP tokens</li>
-              <li>No public registration or shared demo login</li>
+              <li>Owner-only access with an allowlist and optional local password login</li>
             </ul>
             <p>
-              The real application lives on your own domain. This page is a static showcase; the
-              interactive sample above never calls the app or any provider.
+              Run it on your own domain. The interactive sample above runs entirely in your
+              browser.
             </p>
           </aside>
         </div>
@@ -672,7 +665,7 @@ tool_timeout_sec = 180</code></pre>
           <img class="brand-mark" src="assets/worklog-mark.svg" width="36" height="36" alt="" />
           <div>
             <p class="footer-name">Worklog</p>
-            <p class="footer-note">Self-hosted work journal. Fictional sample content only.</p>
+            <p class="footer-note">Self-hosted work journal. Capture, organize and remember your work.</p>
           </div>
         </div>
         <nav class="footer-links" aria-label="Project links">
@@ -681,13 +674,6 @@ tool_timeout_sec = 180</code></pre>
           <a href="https://github.com/sandeepyeg/worklog-public/blob/main/docs/showcase/feature-inventory.md">Feature inventory</a>
           <a href="https://sandeepbuilds.com/">Portfolio</a>
         </nav>
-      </div>
-      <div class="shell footer-fineprint">
-        <p>
-          The interactive sample and screenshots use fictional data in browser memory or a
-          disposable demo database. Seeded reports are examples, not live model output. No
-          signup, paid plans or hosted service is offered here.
-        </p>
       </div>
     </footer>
 
