@@ -1,5 +1,7 @@
 # Worklog
 
+[![CI](https://github.com/sandeepyeg/worklog-public/actions/workflows/ci.yml/badge.svg)](https://github.com/sandeepyeg/worklog-public/actions/workflows/ci.yml)
+
 Worklog is a self-hosted, single-user journal for tracking what you did at work and what comes next. Capture a note in seconds, then find it when you need a standup update, a weekly summary, or examples for a performance review.
 
 [Self-host with Docker Compose](#self-host-with-docker-compose) · [Connect an MCP client](#ai-tool-capture-mcp) · [MIT license](./LICENSE)
@@ -142,6 +144,25 @@ Ask understands today, yesterday, this/last week, this/last month, and ISO dates
 `scripts/check-ai-history.ts` uses real Gemini calls over messy synthetic notes dated June–October 2026. It also requires a disposable `worklog_simulation` database (through `DATABASE_URL`), plus Gemini credentials. It checks a corrected daily draft, historical facts, project/date filtering, citations, and an unknown-work question. Run it with `pnpm exec tsx --conditions=react-server scripts/check-ai-history.ts` after migrating that disposable database. It never targets the regular `worklog` database.
 
 Manual samples in the local app carry `#manualtest`; their initial record IDs are in the ignored `.worklog-manualtest.json` so cleanup can preserve real notes.
+
+## Continuous integration and verification
+
+GitHub Actions runs on pull requests and pushes to `main`: `.github/workflows/ci.yml` uses the Node version from `.nvmrc`, the pnpm version pinned in `packageManager`, a frozen lockfile and a disposable PostgreSQL 16 service. It runs `pnpm lint`, `pnpm typecheck`, `pnpm build`, the stdio MCP suite and the HTTP MCP suite, with the two MCP scripts pointed at separate disposable databases (`worklog_mcp_test` and `worklog_mcp_http_test`). No real OAuth, Telegram or Gemini credentials and no worker/scheduler are used.
+
+To reproduce the checks locally, start a disposable PostgreSQL 16 instance and create those two databases, then run:
+
+```bash
+pnpm install --frozen-lockfile
+pnpm lint
+pnpm typecheck
+# Supply synthetic AUTH_* values and a disposable DATABASE_URL for the build:
+pnpm build
+DATABASE_URL=postgres://USER:PASSWORD@127.0.0.1:5432/worklog_mcp_test pnpm mcp:test
+DATABASE_URL=postgres://USER:PASSWORD@127.0.0.1:5432/worklog_mcp_http_test \
+  pnpm exec tsx --conditions=react-server scripts/test-mcp-http.ts
+```
+
+Each MCP command needs its own `DATABASE_URL`; both scripts refuse to run against any database whose name does not match the disposable test name. The stdio script sets its own `AUTH_URL` and `APP_TIMEZONE`, and the HTTP script generates synthetic auth settings. For `pnpm build`, set synthetic `AUTH_URL`, `AUTH_SECRET` (at least 32 characters), `AUTH_TRUST_HOST`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, `ALLOWED_EMAILS` and `APP_TIMEZONE` if your environment does not already provide them. Never point these commands at your real journal database.
 
 ## Commands
 
